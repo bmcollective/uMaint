@@ -1,0 +1,786 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.8);
+}
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom mobile-optimized styles */
+.mobile-container {
+  max-width: 428px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: hsl(var(--background));
+  position: relative;
+}
+
+/* Modern line clamp utilities */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Material Design elevation shadows */
+.elevation-1 {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+}
+
+.elevation-2 {
+  box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+}
+
+.elevation-3 {
+  box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+}
+
+/* Safe area for mobile devices */
+.pb-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Ripple effect for touch interactions */
+.ripple {
+  position: relative;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.ripple:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active:before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Tab indicator animation */
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: hsl(207, 90%, 54%);
+  transition: transform 0.3s ease;
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  .mobile-optimized {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  
+  .touch-friendly {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* PWA status bar styling */
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* ===== USER-SELECTABLE THEMES ===== */
+
+/* Theme: Warm — Earthy amber/brown tones */
+[data-theme="warm"] {
+  --background: hsl(30, 40%, 97%);
+  --foreground: hsl(20, 30%, 12%);
+  --muted: hsl(30, 20%, 92%);
+  --muted-foreground: hsl(25, 10%, 45%);
+  --popover: hsl(30, 30%, 98%);
+  --popover-foreground: hsl(20, 30%, 12%);
+  --card: hsl(30, 30%, 98%);
+  --card-foreground: hsl(20, 30%, 12%);
+  --border: hsl(30, 20%, 85%);
+  --input: hsl(30, 20%, 85%);
+  --primary: hsl(25, 75%, 47%);
+  --primary-foreground: hsl(30, 100%, 98%);
+  --secondary: hsl(30, 25%, 92%);
+  --secondary-foreground: hsl(20, 30%, 15%);
+  --accent: hsl(35, 30%, 90%);
+  --accent-foreground: hsl(20, 30%, 15%);
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(25, 75%, 47%);
+}
+
+/* Theme: Cool — Teal/slate palette */
+[data-theme="cool"] {
+  --background: hsl(200, 25%, 97%);
+  --foreground: hsl(210, 30%, 10%);
+  --muted: hsl(200, 15%, 93%);
+  --muted-foreground: hsl(200, 10%, 45%);
+  --popover: hsl(200, 20%, 98%);
+  --popover-foreground: hsl(210, 30%, 10%);
+  --card: hsl(200, 20%, 98%);
+  --card-foreground: hsl(210, 30%, 10%);
+  --border: hsl(200, 15%, 87%);
+  --input: hsl(200, 15%, 87%);
+  --primary: hsl(175, 65%, 38%);
+  --primary-foreground: hsl(180, 100%, 98%);
+  --secondary: hsl(200, 20%, 93%);
+  --secondary-foreground: hsl(210, 30%, 12%);
+  --accent: hsl(190, 20%, 90%);
+  --accent-foreground: hsl(210, 30%, 12%);
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(175, 65%, 38%);
+}
+
+/* Theme: Vibrant — Bold, high-contrast */
+[data-theme="vibrant"] {
+  --background: hsl(250, 40%, 98%);
+  --foreground: hsl(250, 30%, 10%);
+  --muted: hsl(250, 15%, 93%);
+  --muted-foreground: hsl(250, 10%, 45%);
+  --popover: hsl(250, 25%, 99%);
+  --popover-foreground: hsl(250, 30%, 10%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(250, 30%, 10%);
+  --border: hsl(250, 15%, 88%);
+  --input: hsl(250, 15%, 88%);
+  --primary: hsl(265, 85%, 55%);
+  --primary-foreground: hsl(260, 100%, 98%);
+  --secondary: hsl(250, 20%, 93%);
+  --secondary-foreground: hsl(250, 30%, 12%);
+  --accent: hsl(330, 80%, 55%);
+  --accent-foreground: hsl(330, 100%, 98%);
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(265, 85%, 55%);
+}
+
+/* Theme: Dark */
+[data-theme="dark"] {
+  --background: hsl(220, 15%, 10%);
+  --foreground: hsl(210, 20%, 93%);
+  --muted: hsl(220, 12%, 18%);
+  --muted-foreground: hsl(215, 10%, 55%);
+  --popover: hsl(220, 15%, 12%);
+  --popover-foreground: hsl(210, 20%, 93%);
+  --card: hsl(220, 15%, 13%);
+  --card-foreground: hsl(210, 20%, 93%);
+  --border: hsl(220, 12%, 22%);
+  --input: hsl(220, 12%, 22%);
+  --primary: hsl(207, 90%, 60%);
+  --primary-foreground: hsl(220, 15%, 8%);
+  --secondary: hsl(220, 12%, 20%);
+  --secondary-foreground: hsl(210, 20%, 90%);
+  --accent: hsl(220, 12%, 20%);
+  --accent-foreground: hsl(210, 20%, 90%);
+  --destructive: hsl(0, 65%, 50%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(207, 90%, 60%);
+}
+
+/* ===== DESIGN VARIANT SYSTEM ===== */
+/* Extended design tokens for 10 different UI themes */
+
+:root {
+  /* Base tokens used by all themes */
+  --surface-blur: 0;
+  --surface-opacity: 1;
+  --shadow-depth: 0 1px 3px rgba(0,0,0,0.12);
+  --border-radius: 0.5rem;
+  --border-width: 1px;
+  --spacing-unit: 1rem;
+  --gradient-primary: none;
+  --gradient-secondary: none;
+  --surface-texture: none;
+  --glow-color: transparent;
+  --elevation: 0;
+}
+
+/* Theme 1: Glassmorphism */
+body.theme-glassmorphism {
+  --background: linear-gradient(135deg, hsl(220, 100%, 97%) 0%, hsl(200, 100%, 95%) 100%);
+  --card: hsla(0, 0%, 100%, 0.25);
+  --surface-blur: 10px;
+  --surface-opacity: 0.8;
+  --border: hsla(0, 0%, 100%, 0.2);
+  --shadow-depth: 0 8px 32px rgba(31, 38, 135, 0.37);
+  --border-radius: 1rem;
+  --gradient-primary: linear-gradient(135deg, hsl(207, 90%, 54%) 0%, hsl(217, 91%, 60%) 100%);
+  --glow-color: hsla(207, 90%, 54%, 0.3);
+  --primary: hsl(207, 90%, 54%);
+}
+
+/* Theme 2: Neumorphism */
+body.theme-neumorphism {
+  --background: hsl(210, 20%, 95%);
+  --card: hsl(210, 20%, 95%);
+  --border: transparent;
+  --shadow-depth: 9px 9px 16px hsl(210, 20%, 85%), -9px -9px 16px hsl(0, 0%, 100%);
+  --border-radius: 2rem;
+  --primary: hsl(207, 90%, 54%);
+  --surface-texture: inset;
+}
+
+/* Theme 3: Material-3 Elevation */
+body.theme-material {
+  --background: hsl(98, 39%, 96%);
+  --card: hsl(0, 0%, 100%);
+  --surface-elevation-1: 0 1px 3px rgba(0,0,0,0.12);
+  --surface-elevation-2: 0 4px 8px rgba(0,0,0,0.12);
+  --surface-elevation-3: 0 8px 16px rgba(0,0,0,0.12);
+  --primary: hsl(142, 76%, 36%);
+  --secondary: hsl(142, 32%, 85%);
+  --border-radius: 0.75rem;
+}
+
+/* Theme 4: Gradient Energy */
+body.theme-gradient {
+  --background: linear-gradient(135deg, hsl(280, 100%, 95%) 0%, hsl(320, 100%, 95%) 50%, hsl(60, 100%, 95%) 100%);
+  --card: hsl(0, 0%, 100%);
+  --gradient-primary: linear-gradient(135deg, hsl(280, 100%, 70%) 0%, hsl(320, 100%, 75%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(45, 100%, 70%) 0%, hsl(60, 100%, 75%) 100%);
+  --primary: hsl(300, 100%, 60%);
+  --shadow-depth: 0 4px 20px hsla(300, 100%, 60%, 0.3);
+  --glow-color: hsla(300, 100%, 60%, 0.2);
+  --border-radius: 1.5rem;
+}
+
+/* Theme 5: Minimal Pro */
+body.theme-minimal {
+  --background: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 90%);
+  --shadow-depth: none;
+  --border-radius: 0;
+  --border-width: 1px;
+  --primary: hsl(0, 0%, 0%);
+  --spacing-unit: 2rem;
+}
+
+/* Theme 6: Data-first Tiles */
+body.theme-data {
+  --background: hsl(210, 25%, 98%);
+  --card: hsl(0, 0%, 100%);
+  --primary: hsl(207, 90%, 54%);
+  --secondary: hsl(142, 76%, 36%);
+  --accent: hsl(45, 100%, 50%);
+  --border-radius: 0.5rem;
+  --shadow-depth: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Theme 7: Card Stack */
+body.theme-stack {
+  --background: hsl(220, 20%, 96%);
+  --card: hsl(0, 0%, 100%);
+  --shadow-depth: 0 4px 12px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1);
+  --border-radius: 1.25rem;
+  --elevation: 4px;
+  --primary: hsl(207, 90%, 54%);
+}
+
+/* Theme 8: Skeuomorphic Utility */
+body.theme-skeuomorphic {
+  --background: hsl(30, 15%, 92%);
+  --card: linear-gradient(145deg, hsl(30, 15%, 95%) 0%, hsl(30, 15%, 88%) 100%);
+  --border: hsl(30, 15%, 80%);
+  --shadow-depth: inset 0 1px 0 hsl(0, 0%, 100%), 0 2px 4px rgba(0,0,0,0.1);
+  --border-radius: 0.5rem;
+  --surface-texture: linear-gradient(145deg, transparent 0%, rgba(0,0,0,0.05) 100%);
+  --primary: hsl(25, 70%, 50%);
+}
+
+/* Theme 9: Photo-assisted */
+body.theme-photo {
+  --background: hsl(210, 15%, 96%);
+  --card: hsla(0, 0%, 100%, 0.9);
+  --surface-blur: 8px;
+  --shadow-depth: 0 4px 16px rgba(0,0,0,0.1);
+  --border-radius: 1rem;
+  --border: hsla(0, 0%, 100%, 0.3);
+  --primary: hsl(207, 90%, 54%);
+}
+
+/* Theme 10: AMOLED Dark Neon */
+body.theme-amoled {
+  --background: hsl(0, 0%, 0%);
+  --card: hsl(0, 0%, 8%);
+  --foreground: hsl(0, 0%, 100%);
+  --border: hsl(180, 100%, 40%);
+  --primary: hsl(180, 100%, 50%);
+  --secondary: hsl(120, 100%, 50%);
+  --accent: hsl(300, 100%, 50%);
+  --shadow-depth: 0 0 20px hsla(180, 100%, 50%, 0.3);
+  --glow-color: hsla(180, 100%, 50%, 0.2);
+  --border-radius: 0.5rem;
+}
+
+/* Utility classes for design variants */
+.surface-glass {
+  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  background: var(--card);
+  border: var(--border-width) solid var(--border);
+}
+
+.surface-elevated {
+  transform: translateY(calc(-1 * var(--elevation)));
+  transition: transform 0.2s ease;
+}
+
+.surface-glow {
+  box-shadow: var(--shadow-depth), 0 0 20px var(--glow-color);
+}
+
+.gradient-bg {
+  background: var(--gradient-primary);
+}
+
+.gradient-secondary-bg {
+  background: var(--gradient-secondary);
+}
+
+/* Responsive design tokens */
+@media (max-width: 768px) {
+  :root {
+    --spacing-unit: 0.75rem;
+    --border-radius: 0.75rem;
+  }
+  
+  body.theme-glassmorphism {
+    --surface-blur: 6px;
+  }
+}
+
+/* ===== ANIMATION SYSTEM ===== */
+
+/* Checkmark bounce animation for task completion */
+@keyframes checkmark-bounce {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.3); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes checkmark-circle {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes success-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.animate-checkmark-bounce {
+  animation: checkmark-bounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-success-pulse {
+  animation: success-pulse 0.6s ease-out;
+}
+
+/* Confetti animation for high-priority task completion */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-pop {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.2) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: 0;
+  z-index: 1000;
+  animation: confetti-fall 2.5s linear forwards;
+  pointer-events: none;
+}
+
+/* Card hover lift effect */
+.card-hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card-hover-lift:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== ENHANCED SHADOW SYSTEM ===== */
+
+/* Soft, natural card shadows with layered depth */
+.card-shadow-sm {
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+.card-shadow-md {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.03),
+    0 4px 8px rgba(0, 0, 0, 0.04),
+    0 8px 16px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+.card-shadow-lg {
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.03),
+    0 8px 16px rgba(0, 0, 0, 0.04),
+    0 16px 32px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+.card-shadow-xl {
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.04),
+    0 16px 32px rgba(0, 0, 0, 0.06),
+    0 24px 48px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+/* Colored accent shadows for interactive elements */
+.shadow-primary {
+  box-shadow: 
+    0 4px 14px rgba(59, 130, 246, 0.25),
+    0 2px 6px rgba(59, 130, 246, 0.15);
+}
+
+.shadow-success {
+  box-shadow: 
+    0 4px 14px rgba(34, 197, 94, 0.25),
+    0 2px 6px rgba(34, 197, 94, 0.15);
+}
+
+.shadow-warning {
+  box-shadow: 
+    0 4px 14px rgba(245, 158, 11, 0.25),
+    0 2px 6px rgba(245, 158, 11, 0.15);
+}
+
+.shadow-danger {
+  box-shadow: 
+    0 4px 14px rgba(239, 68, 68, 0.25),
+    0 2px 6px rgba(239, 68, 68, 0.15);
+}
+
+/* Inner shadow for subtle depth on surfaces */
+.shadow-inner-soft {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-inner-md {
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Focus ring shadows for accessibility */
+.shadow-focus {
+  box-shadow: 
+    0 0 0 2px white,
+    0 0 0 4px rgba(59, 130, 246, 0.5);
+}
+
+/* Floating element shadows (FAB, modals, popovers) */
+.shadow-float {
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-modal {
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 12px 24px -8px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+/* Interactive shadow transitions */
+.shadow-interactive {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.shadow-interactive:hover {
+  box-shadow: 
+    0 8px 25px rgba(0, 0, 0, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
+  transform: translateY(-1px);
+}
+
+.shadow-interactive:active {
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.04);
+  transform: translateY(0);
+}
+
+/* Pressed/inset state for buttons */
+.shadow-pressed {
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Subtle glow effects */
+.glow-soft {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+}
+
+.glow-primary {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+}
+
+/* Dark mode shadow adjustments */
+.dark .card-shadow-sm {
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 2px 4px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.dark .card-shadow-md {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 8px 16px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.dark .card-shadow-lg {
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 8px 16px rgba(0, 0, 0, 0.2),
+    0 16px 32px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.dark .shadow-float {
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.dark .card-shadow-xl {
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.25),
+    0 16px 32px rgba(0, 0, 0, 0.25),
+    0 24px 48px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.dark .shadow-modal {
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 12px 24px -8px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.dark .shadow-primary {
+  box-shadow: 
+    0 4px 14px rgba(59, 130, 246, 0.35),
+    0 2px 6px rgba(59, 130, 246, 0.25);
+}
+
+.dark .shadow-success {
+  box-shadow: 
+    0 4px 14px rgba(34, 197, 94, 0.35),
+    0 2px 6px rgba(34, 197, 94, 0.25);
+}
+
+.dark .shadow-warning {
+  box-shadow: 
+    0 4px 14px rgba(245, 158, 11, 0.35),
+    0 2px 6px rgba(245, 158, 11, 0.25);
+}
+
+.dark .shadow-danger {
+  box-shadow: 
+    0 4px 14px rgba(239, 68, 68, 0.35),
+    0 2px 6px rgba(239, 68, 68, 0.25);
+}
+
+.dark .shadow-interactive:hover {
+  box-shadow: 
+    0 8px 25px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Priority left border indicators */
+.priority-border-high {
+  border-left: 4px solid hsl(0, 84%, 60%);
+}
+
+.priority-border-medium {
+  border-left: 4px solid hsl(38, 92%, 50%);
+}
+
+.priority-border-low {
+  border-left: 4px solid hsl(142, 71%, 45%);
+}
+
+/* Task card completion fade */
+@keyframes task-complete-fade {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.98); background-color: rgba(34, 197, 94, 0.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-task-complete {
+  animation: task-complete-fade 0.4s ease-out;
+}
+
+/* Smooth slide-in for new items */
+@keyframes slide-in-up {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-in {
+  animation: slide-in-up 0.3s ease-out;
+}
+
+/* Button press effect */
+.btn-press {
+  transition: transform 0.1s ease;
+}
+
+.btn-press:active {
+  transform: scale(0.95);
+}
+
+/* Staggered animation delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* Task list slide-in animation */
+@keyframes task-slide-in {
+  0% { 
+    opacity: 0; 
+    transform: translateX(-10px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+.task-slide-in {
+  animation: task-slide-in 0.3s ease-out forwards;
+  opacity: 0;
+}

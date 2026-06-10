@@ -1,0 +1,145 @@
+Create a mobile application designed specifically for homeowners to help them manage and maintain all aspects of their home. Future versions of the application will expand to support landlords, tenants, and service providers, but this initial version should focus solely on homeowners. 
+
+ 
+
+Core Purpose 
+
+Most homeowners are not fully aware of the maintenance needs and costs associated with homeownership until after they move in. This app aims to proactively guide homeowners through the maintenance and upkeep of their property by: 
+
+Offering a predefined list of common home appliances, systems, and equipment. 
+
+Allowing users to select what applies to their home. 
+
+Automatically generating maintenance tasks and schedules for each selected item. 
+
+Providing clear, step-by-step instructions for each task. 
+
+(Future) Estimating the costs associated with each maintenance task using industry standards. 
+
+ 
+
+Core Features and Functionality 
+
+Authentication & User Login 
+
+Secure account creation and login. 
+
+Support for biometric authentication (e.g., facial recognition, fingerprint). 
+
+User profile management. 
+
+Property Setup & Configuration 
+
+Ability to add and manage one or more properties. 
+
+Within each property, users can: 
+
+Add appliances, equipment, and systems from a predefined catalog. 
+
+Input details such as make, model, serial number, installation date, etc. 
+
+Maintenance Schedule Generation 
+
+The app will use the selected items to generate: 
+
+A calendar-based schedule with frequencies (e.g., monthly, seasonally). 
+
+A task list view with overdue and upcoming reminders. 
+
+Detailed instructions for each maintenance task. 
+
+Dashboard & Calendar Views 
+
+Dashboard: Highlights tasks due soon, overdue tasks, and any system alerts. 
+
+Calendar: Provides a visual timeline of maintenance tasks. 
+
+Multi-User Support 
+
+Allow multiple users to share access to a property. 
+
+Enable collaboration (e.g., household members seeing the same tasks and updates). 
+
+Notifications 
+
+Send reminders and alerts via: 
+
+Push notifications 
+
+In-app alerts 
+
+Email notifications 
+
+Alerts will notify users of: 
+
+Upcoming tasks 
+
+Overdue tasks 
+
+Completed or missed activities 
+
+Data Entry for Future Automation (Phase 2) 
+
+Store detailed information (make, model, serial number) for each item. 
+
+This data will later be used to automatically fetch relevant manuals, how-to guides, or videos using web scraping or API integrations. 
+
+ 
+
+Design & UX Requirements 
+
+Clean, modern UI with simple navigation, ideally using a tab-based layout. 
+
+Quick access to: 
+
+Property overview 
+
+Appliance/equipment manager 
+
+Maintenance tasks 
+
+Calendar 
+
+Notifications 
+
+ 
+
+Planned Future Enhancements (Phase 2 and Beyond) 
+
+Cost Estimation Engine: 
+
+Use industry-standard pricing to provide estimated costs for each maintenance task. 
+
+Instructional Content Integration: 
+
+Automatically pull step-by-step guides or videos based on item make/model/serial. 
+
+Service Provider Marketplace: 
+
+Allow users to book vetted service providers for tasks they don't want to do themselves. 
+
+Schedule appointments, track services, and manage costs. 
+
+ 
+
+Summary of Modules to Include 
+
+User Authentication with Biometric Support 
+
+Property & Equipment Entry Module 
+
+Maintenance Schedule Generator 
+
+Dashboard with Alerts and Tasks 
+
+Calendar View 
+
+Notification System (Push, Email, In-App) 
+
+Multi-User Support for Shared Properties 
+
+Equipment Details Capture (Make/Model/Serial) 
+
+Clean, Tab-Based UI Design 
+
+ 
